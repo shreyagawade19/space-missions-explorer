@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Missions Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="stars"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">How many space missions are there in the world?</h1>
+      <p class="hero-subtitle">Explore the incredible journey of humanity's conquest of the cosmos</p>
+      <div class="scroll-indicator">
+        <div class="scroll-arrow"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Space Centers Section -->
+  <section class="space-centers" id="space-centers">
+    <div class="container">
+      <h2 class="section-title">Top 3 Space Centers</h2>
+      <div class="centers-grid">
+        <div class="center-card">
+          <div class="center-icon">🏛️</div>
+          <h3>NASA Kennedy Space Center</h3>
+          <p>United States</p>
+          <div class="center-stats">
+            <span class="stat">150+ Launches</span>
+            <span class="stat">Apollo Program</span>
+          </div>
+        </div>
+        <div class="center-card">
+          <div class="center-icon">🚀</div>
+          <h3>Baikonur Cosmodrome</h3>
+          <p>Kazakhstan</p>
+          <div class="center-stats">
+            <span class="stat">700+ Launches</span>
+            <span class="stat">First Satellite</span>
+          </div>
+        </div>
+        <div class="center-card">
+          <div class="center-icon">🛸</div>
+          <h3>Guiana Space Centre</h3>
+          <p>French Guiana</p>
+          <div class="center-stats">
+            <span class="stat">300+ Launches</span>
+            <span class="stat">Ariane Program</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Space Missions Section -->
+  <section class="space-missions" id="space-missions">
+    <div class="container">
+      <h2 class="section-title">Total Space Missions</h2>
+      <div class="missions-overview">
+        <div class="mission-counter">
+          <div class="counter-number" id="mission-count">0</div>
+          <div class="counter-label">Space Missions</div>
+        </div>
+        <div class="mission-stats">
+          <div class="stat-item">
+            <span class="stat-number">1957</span>
+            <span class="stat-label">First Mission</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">80+</span>
+            <span class="stat-label">Countries</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">2024</span>
+            <span class="stat-label">Latest Mission</span>
+          </div>
+        </div>
+      </div>
+      <div id="launchChart"></div>
+    </div>
+  </section>
+
+  <!-- Launch Section -->
+  <section class="launch-section" id="launch-section">
+    <div class="container">
+      <div class="launch-content">
+        <h2 class="section-title">How Missions Are Launched</h2>
+        <p class="hero-subtitle">Discover the fascinating process of sending spacecraft to the stars</p>
+      </div>
+      
+      <div class="launch-steps">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Pre-Launch Preparation</h3>
+          <p class="step-description">Engineers perform final checks, fuel the rocket, and prepare the payload for integration.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3 class="step-title">Countdown Sequence</h3>
+          <p class="step-description">Automated systems begin the final countdown, checking all systems before liftoff.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3 class="step-title">Liftoff & Ascent</h3>
+          <p class="step-description">Powerful engines ignite, overcoming Earth's gravity as the rocket climbs toward space.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h3 class="step-title">Orbital Insertion</h3>
+          <p class="step-description">The spacecraft reaches its target orbit and deploys solar panels and antennas.</p>
+        </div>
+      </div>
+
+      <!-- Fascinating Facts Section -->
+      <div class="facts-section">
+        <h3 class="facts-title">10 Fascinating Facts About Space Missions</h3>
+        <div class="facts-grid">
+          <div class="fact-card">
+            <div class="fact-number">01</div>
+            <div class="fact-content">
+              <h4>First Satellite</h4>
+              <p>Sputnik 1, launched by USSR in 1957, was the first artificial satellite and weighed only 83.6 kg.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">02</div>
+            <div class="fact-content">
+              <h4>Moon Landing Speed</h4>
+              <p>The Apollo 11 lunar module traveled at 3,576 mph when it landed on the moon in 1969.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">03</div>
+            <div class="fact-content">
+              <h4>Space Debris</h4>
+              <p>There are over 34,000 objects larger than 10 cm orbiting Earth, but only about 5,000 are operational satellites.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">04</div>
+            <div class="fact-content">
+              <h4>Fastest Human</h4>
+              <p>Astronauts aboard the International Space Station travel at 17,500 mph, orbiting Earth every 90 minutes.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">05</div>
+            <div class="fact-content">
+              <h4>Mars Rovers</h4>
+              <p>NASA's Opportunity rover operated on Mars for 15 years, far exceeding its 90-day planned mission.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">06</div>
+            <div class="fact-content">
+              <h4>Cost of Space</h4>
+              <p>It costs approximately $10,000 to launch one pound of payload into low Earth orbit.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">07</div>
+            <div class="fact-content">
+              <h4>Voyager Journey</h4>
+              <p>Voyager 1, launched in 1977, is over 14 billion miles from Earth and still sending data back.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">08</div>
+            <div class="fact-content">
+              <h4>Space Tourism</h4>
+              <p>The first space tourist, Dennis Tito, paid $20 million for an 8-day trip to the ISS in 2001.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">09</div>
+            <div class="fact-content">
+              <h4>Rocket Power</h4>
+              <p>The Saturn V rocket that launched Apollo missions produced more power than 85 Hoover Dams combined.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">10</div>
+            <div class="fact-content">
+              <h4>Daily Launches</h4>
+              <p>On average, there are over 100 space launches worldwide every year, with numbers increasing rapidly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="satellite-launcher">
+        <h3 style="color: #00d4ff; margin-bottom: 1rem;">Launch Your Own Satellite!</h3>
+        <p style="color: #b8c5d6; margin-bottom: 2rem;">Experience the thrill of space exploration with our interactive launch simulator</p>
+        
+        <button class="launch-button" id="launchBtn">🚀 Launch Satellite</button>
+        
+        <div class="rocket-container">
+          <div class="stars-launch" id="starsLaunch"></div>
+          <div class="exhaust" id="exhaust"></div>
+          <div class="rocket" id="rocket">🚀</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
